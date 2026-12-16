@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Mi pauta</title>
-<meta name="claude:search" content="Mini app de nutrición deportiva con macros diarios, opciones de comidas y cenas, tabla de equivalencias crudo/cocinado y un conversor de gramos. Pensada para guardarse en la pantalla de inicio del móvil como una app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi pauta">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--tx:#1c1c1a;--mu:#6b6a64;--ac:#1d7a5a;--bd:#e3e1d8;--hi:#e6f3ee;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#f1f0ea;--mu:#a3a29a;--ac:#4cc29a;--bd:#33332f;--hi:#1b2f28;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#f1f0ea;--mu:#a3a29a;--ac:#4cc29a;--bd:#33332f;--hi:#1b2f28;color-scheme:dark}
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1c1c1a;--mu:#6b6a64;--ac:#1d7a5a;--bd:#e3e1d8;--hi:#e6f3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--tx:#f1f0ea;--mu:#a3a29a;--ac:#4cc29a;--bd:#33332f;--hi:#1b2f28;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,system-ui,"Segoe UI",sans-serif;font-size:16px;line-height:1.4}
-main{max-width:560px;margin:0 auto;padding:14px 14px 120px}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px 130px}
 h1{font-size:20px;margin:6px 0 12px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
@@ -23,15 +20,14 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);
 .m{background:var(--hi);border-radius:12px;padding:10px 4px;text-align:center}
 .m span{display:block;font-size:11px;color:var(--mu)}
 .m strong{font-size:18px;color:var(--ac)}
-ul{margin:4px 0 0;padding-left:18px}li{margin:3px 0}
 .s{color:var(--mu);font-size:13px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
-nav button{flex:1;border:0;background:none;color:var(--mu);padding:12px 2px;font-size:13px;font-weight:600}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:12px 2px;font-size:12px;font-weight:600}
 nav button.on{color:var(--ac)}
 select,input{width:100%;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:6px 0}
 .res{font-size:22px;font-weight:700;color:var(--ac);margin-top:8px}
-.t{width:100%;border-collapse:collapse;font-size:14px}.t td{padding:6px 4px;border-top:1px solid var(--bd);vertical-align:top}.t td:last-child{text-align:right;font-weight:600}
-.v{display:none}.v.on{display:block}
+.t{width:100%;border-collapse:collapse;font-size:14px}.t td,.t th{padding:6px 4px;border-top:1px solid var(--bd);vertical-align:top;text-align:left}.t th{font-size:12px;color:var(--mu);border-top:0}
+label{display:block;font-size:13px;color:var(--mu);margin-top:8px}ul{margin:4px 0;padding-left:18px}.v{display:none}.v.on{display:block}
 </style>
 </head>
 <body>
@@ -45,51 +41,36 @@ select,input{width:100%;font-size:18px;padding:12px;border-radius:10px;border:1p
 <div class="m"><strong>68 g</strong><span>Grasas</span></div>
 </div>
 <h2>Regla de oro</h2>
-<div class="card">Pesa siempre en <b style="display:inline">crudo / seco / congelado</b> (antes de cocinar o meter al air fryer) y distingue del peso <b style="display:inline">cocinado</b>.</div>
-<h2>Desayuno A</h2>
-<div class="card">300 g de clara de huevo (cocinada) ≈ 30–33 g de proteína (10–11 g por cada 100 g).</div>
+<div class="card">Pesa siempre en <b style="display:inline">crudo / seco / congelado</b> y distingue del peso <b style="display:inline">cocinado</b>.</div>
+<h2>Patata en air fryer</h2>
+<div class="card">Pésala <b style="display:inline">cruda y pelada</b>. El air fryer le quita agua, no hidratos: si luego pesa menos de lo esperado, da igual.</div>
 <h2>Compensaciones</h2>
-<div class="card"><b>Claras del desayuno → pollo al mediodía</b>+100 g de pechuga cocinada extra (de 235 a ~330–335 g cocinados).</div>
+<div class="card"><b>Claras del desayuno → pollo al mediodía</b>+100 g de pechuga cocinada extra (de 235 a ~335 g cocinados).</div>
 <div class="card"><b>200 g de pollo en cena → hamburguesa + claras</b>1 hamburguesa de pollo de 90 g (~16–19 g P) + ~400–430 g de claras.</div>
-<div class="card"><b>Con salmón, guacamole, hamburguesas o patata congelada con aceite</b>Descuenta AOVE de esa toma o del resto del día para no pasar de 68 g de grasa.</div>
+<div class="card"><b>Con salmón, guacamole, hamburguesas o patata congelada con aceite</b>Descuenta AOVE de esa toma o del resto del día.</div>
 </section>
-
-<section class="v" id="v1">
-<h1>Comidas y cenas</h1>
-<h2>Comida (mediodía)</h2>
-<div class="card"><b>Opción A · carne picada (máx. 3 veces/semana)</b><ul><li>280 g carne picada 5% MG cocinada (380 g en crudo)</li><li>220 g pasta integral cocinada (~90–95 g en seco)</li><li>120 g cebolla o pimiento en crudo</li><li>AOVE · ~72 g de hidratos en total</li></ul></div>
-<div class="card"><b>Opciones B y C · pollo</b><ul><li>235 g pechuga cocinada (260–315 g en crudo)</li><li>Arroz basmati: 72–82 g en seco (~200–225 g cocinados)</li><li>120 g verdura</li><li>13–15 g AOVE en crudo · ~62–68 g de hidratos en total</li></ul></div>
-<h2>Cena (noche)</h2>
-<div class="card"><b>A · Salmón</b>280 g salmón cocinado + 140 g patata cocinada (165–175 g en crudo o congelada) + 120 g verdura + 3 g AOVE<br><span class="s">763 kcal · 66 P · 35 C · 40 G</span></div>
-<div class="card"><b>B · Pollo</b>200 g pechuga cocinada (250–315 g en crudo) + 120 g verdura + 15 g AOVE<br><span class="s">762 kcal · 69 P · 64 C · 23 G</span></div>
-<div class="card"><b>C · Pollo</b>200 g pechuga cocinada + 120 g verdura + 13 g AOVE<br><span class="s">759 kcal · 68 P · 68 C · 23 G</span></div>
-<div class="card s">Media de las 3 cenas: ~761 kcal · 68 P · 56 C · 29 G. La grasa sube a 29 g solo por el salmón; con pollo o pavo son ~23 g.</div>
-</section>
-
+<section class="v" id="v1"><h1>Dietario</h1><div id="meals"></div></section>
 <section class="v" id="v2">
 <h1>Equivalencias</h1>
+<h2>Cambiar arroz por pasta o patata</h2>
+<div class="card"><table class="t" id="sub"></table></div>
+<div class="card s">Cálculo: pasta integral ≈ 65 g de hidratos por 100 g en seco (comprueba tu etiqueta: g en seco = hidratos de la fuente ÷ hidratos por g). Patata cruda pelada ≈ 17,5 g por 100 g. La verdura va aparte.</div>
 <h2>Proteínas</h2>
 <div class="card"><table class="t">
-<tr><td>Pollo cena: 200 g cocinados</td><td>250–315 g crudo</td></tr>
-<tr><td>Pollo comida: 235 g cocinados</td><td>260–315 g crudo</td></tr>
-<tr><td>Pavo limpio (1:1 con pollo)</td><td>250–265 g crudo → 200 g coc.</td></tr>
+<tr><td>Pollo cena: 200 g cocinados</td><td>250–285 g crudo</td></tr>
+<tr><td>Pollo comida: 235 g cocinados</td><td>295–330 g crudo</td></tr>
+<tr><td>Pavo limpio (1:1 con pollo)</td><td>igual que el pollo</td></tr>
 <tr><td>Carne picada 5% MG</td><td>380 g crudo → 280 g coc.</td></tr>
 </table></div>
+<div class="card s">La merma del pollo depende de la cocción: pesa una tanda cruda y cocinada una vez para fijar tu factor.</div>
 <h2>Hidratos</h2>
 <div class="card"><table class="t">
-<tr><td>Arroz basmati</td><td>72–82 g seco → 200–225 g coc.</td></tr>
-<tr><td>Pasta integral (base)</td><td>100 g seco → 230–240 g coc.</td></tr>
-<tr><td>Pasta 200 g coc. (comida)</td><td>83–87 g seco</td></tr>
-<tr><td>Pasta 145–150 g coc. (cena)</td><td>60–63 g seco</td></tr>
-<tr><td>Patata cena estricta (140 g coc.)</td><td>165–175 g crudo/congelada</td></tr>
-<tr><td>Patata para media de hidratos cena</td><td>250–280 g crudo · 220–250 g congelada</td></tr>
-<tr><td>Patata carga tipo comida (~215 g arroz coc.)</td><td>250–260 g crudo</td></tr>
-<tr><td>Patata hervida alta (270–290 g)</td><td>320–350 g crudo</td></tr>
+<tr><td>Arroz basmati cena: 205 g coc.</td><td>72–82 g seco</td></tr>
+<tr><td>Arroz basmati comida: 255 g coc.</td><td>90–95 g seco</td></tr>
+<tr><td>Pasta integral</td><td>100 g seco → 230–240 g coc.</td></tr>
+<tr><td>Patata cena salmón: 140 g coc.</td><td>165–175 g crudo</td></tr>
 </table></div>
-<h2>Verdura y grasa</h2>
-<div class="card">Verdura: 120 g (ojo con la deshidratación en el air fryer). AOVE: 13–15 g en crudo en comidas y cenas magras.</div>
 </section>
-
 <section class="v" id="v3">
 <h1>Conversor</h1>
 <div class="card">
@@ -98,16 +79,54 @@ select,input{width:100%;font-size:18px;padding:12px;border-radius:10px;border:1p
 <div class="res" id="r">—</div>
 <div class="s" id="n"></div>
 </div>
-<div class="s">Factores aproximados a partir de tu tabla. Para el pollo se muestra el rango de tu pauta.</div>
+<div class="s">Factores aproximados a partir de tu dietario.</div>
+</section>
+<section class="v" id="v4">
+<h1>Compensar proteína</h1>
+<div class="card"><b>Desayuno que te tocaba</b>
+<select id="bk"><option value="41|67">A · 41 g proteína</option><option value="45|36">B · 45 g proteína</option><option value="49|74">C · 49 g proteína</option></select></div>
+<div class="card"><b>Lo que has comido</b>
+<label>Huevos cocidos (unidades)</label><input class="q" data-p="6" type="number" inputmode="decimal">
+<label>Jamón serrano (lonchas grandes)</label><input class="q" data-p="4.5" type="number" inputmode="decimal">
+<label>Jamón serrano (gramos)</label><input class="q" data-p="0.3" type="number" inputmode="decimal">
+<label>Claras (gramos)</label><input class="q" data-p="0.105" type="number" inputmode="decimal">
+<label>Pechuga cocinada (gramos)</label><input class="q" data-p="0.31" type="number" inputmode="decimal">
+<label>Otro: gramos de proteína</label><input class="q" data-p="1" type="number" inputmode="decimal"></div>
+<div class="card" id="out"></div>
+<div class="s">Estimación: huevo ~6 g, loncha grande de jamón ~4,5 g (el jamón, ~30 g por 100 g), claras ~10,5 g por 100 g, pechuga cocinada ~31 g por 100 g.</div>
 </section>
 </main>
 <nav>
-<button class="on" data-t="0">Plan</button><button data-t="1">Comidas</button><button data-t="2">Equivalencias</button><button data-t="3">Conversor</button>
+<button class="on" data-t="0">Plan</button><button data-t="1">Dietario</button><button data-t="2">Equiv.</button><button data-t="3">Conversor</button><button data-t="4">Compensar</button>
 </nav>
 <script>
 var tabs=document.querySelectorAll("nav button"),views=document.querySelectorAll(".v");
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);try{history.replaceState(null,"","#t"+b.dataset.t)}catch(e){}}});
 function show(i){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.t===String(i))});views.forEach(function(v,k){v.classList.toggle("on",k==i)});window.scrollTo(0,0)}
+var M=[["Desayuno",[
+["A · Revuelto de claras y huevo con boniato","613|41|67|19","Clara de huevo 300 g coc. · Boniato 300 g coc. · Espinacas 120 g coc. · AOVE 18 g crudo"],
+["B · Tortilla con pan y aguacate","633|45|36|35","Huevo entero 300 g coc. · Pan integral 45 g crudo · Aguacate 3 g crudo · Manzana 100 g crudo"],
+["C · Yogur proteico con avena y fruta","639|49|74|18","Yogur proteico 0% 300 g crudo · Avena en copos 75 g crudo · Crema de cacahuete 23 g crudo · Fresas 100 g crudo"]]],
+["Comida",[
+["A · Pasta con carne picada y tomate","886|87|72|26","Carne picada de ternera 5% MG 280 g coc. · Pasta integral 220 g coc. · Cebolla 120 g crudo · AOVE 3 g crudo"],
+["B · Arroz salteado con pollo y verduras","887|84|75|26","Pechuga de pollo 235 g coc. · Arroz basmati 255 g coc. · Champiñones 120 g coc. · AOVE 16 g crudo"],
+["C · Pollo con arroz y verduras","887|81|81|25","Pechuga de pollo 235 g coc. · Arroz integral 265 g coc. · Zanahoria 120 g crudo · AOVE 14 g crudo"],
+["D · Pollo con patata y verduras (extra, aprox.)","887|81|77|26","Pechuga de pollo 235 g coc. · Patata 395–420 g cruda (air fryer) · Pimiento 120 g crudo · AOVE 16 g crudo"],
+["E · Pollo con pasta integral (extra, aprox.)","887|86|75|26","Pechuga de pollo 235 g coc. · Pasta integral 105–110 g seco (245–260 g coc.) · Verdura 120 g · AOVE 15 g crudo"]]],
+["Cena",[
+["A · Salmón al horno con patata y verduras","763|66|35|40","Salmón 280 g coc. · Patata 140 g coc. (165–175 g cruda) · Pimiento 120 g crudo · AOVE 3 g crudo"],
+["B · Arroz salteado con pollo y verduras","762|69|64|23","Pechuga de pollo 200 g coc. · Arroz basmati 205 g coc. · Pimiento 120 g crudo · AOVE 15 g crudo"],
+["C · Pollo con arroz y verduras","759|69|68|23","Pechuga de pollo 200 g coc. · Arroz integral 215 g coc. · Zanahoria 120 g crudo · AOVE 13 g crudo"],
+["D · Pollo con patata y pimientos (extra, aprox.)","760|69|64|23","Pechuga de pollo 200 g coc. · Patata 320–340 g cruda (air fryer) · Pimiento 120 g crudo · AOVE 15 g crudo"],
+["E · Pollo con pasta integral (extra, aprox.)","760|72|64|24","Pechuga de pollo 200 g coc. · Pasta integral 85–90 g seco (200–210 g coc.) · Pimiento 120 g crudo · AOVE 15 g crudo"]]]];
+var h="";M.forEach(function(g){h+="<h2>"+g[0]+"</h2>";g[1].forEach(function(o){var m=o[1].split("|");h+='<div class="card"><b>'+o[0]+"</b>"+o[2]+'<br><span class="s">'+m[0]+" kcal · P "+m[1]+" · C "+m[2]+" · G "+m[3]+"</span></div>"})});
+document.getElementById("meals").innerHTML=h;
+var S=[["Toma (hidratos totales)","Pasta integral","Patata cruda"],
+["Cena media de las 3 (~56 g)","70–75 g seco · 165–175 g coc.","255–280 g"],
+["Cena de pollo (64–68 g)","85–90 g seco · 200–210 g coc.","320–340 g"],
+["Cena de salmón (35 g)","42–45 g seco · 100–105 g coc.","165–175 g"],
+["Comida de pollo (75–81 g)","105–110 g seco · 245–260 g coc.","395–420 g"]];
+document.getElementById("sub").innerHTML=S.map(function(r,i){var t=i?"td":"th";return "<tr><"+t+">"+r.join("</"+t+"><"+t+">")+"</"+t+"></tr>"}).join("");
 var C=[
 {n:"Pasta integral: seco → cocinado",k:2.35,u:"g cocinados"},
 {n:"Pasta integral: cocinado → seco",k:1/2.35,u:"g en seco"},
@@ -115,16 +134,24 @@ var C=[
 {n:"Arroz basmati: cocinado → seco",k:1/2.75,u:"g en seco"},
 {n:"Carne picada: crudo → cocinado",k:280/380,u:"g cocinados"},
 {n:"Carne picada: cocinado → crudo",k:380/280,u:"g en crudo"},
-{n:"Patata: cocinada → cruda",k:1.2,u:"g en crudo"},
-{n:"Pollo/pavo: cocinado → crudo",k:[1.25,1.575],u:"g en crudo"}
+{n:"Patata cena: cocinada → cruda",k:1.2,u:"g en crudo"},
+{n:"Pollo/pavo: cocinado → crudo",k:[1.25,1.4],u:"g en crudo"}
 ];
 var f=document.getElementById("f"),g=document.getElementById("g"),r=document.getElementById("r"),n=document.getElementById("n");
 C.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.n;f.appendChild(o)});
 function calc(){var c=C[f.value],x=parseFloat(g.value);if(!x){r.textContent="—";n.textContent="";return}
-if(Array.isArray(c.k)){r.textContent=Math.round(x*c.k[0])+"–"+Math.round(x*c.k[1])+" "+c.u;n.textContent="Rango según tu pauta (depende de la pieza y la cocción)."}
+if(Array.isArray(c.k)){r.textContent=Math.round(x*c.k[0])+"–"+Math.round(x*c.k[1])+" "+c.u;n.textContent="Rango: depende de la cocción. Calibra con una tanda."}
 else{r.textContent="≈ "+Math.round(x*c.k)+" "+c.u;n.textContent=""}}
 f.onchange=calc;g.oninput=calc;
-if(/^#t[0-3]$/.test(location.hash))show(location.hash[2]);
+var qs=document.querySelectorAll(".q"),bk=document.getElementById("bk"),out=document.getElementById("out");
+function comp(){var t=bk.value.split("|"),goal=+t[0],c=+t[1],e=0;
+qs.forEach(function(q){e+=(parseFloat(q.value)||0)*parseFloat(q.dataset.p)});
+var f=goal-e,h="<b>Has comido ~"+Math.round(e)+" g de proteína</b>";
+if(f<=0){h+="Ya cubres los "+goal+" g que tocaban."}
+else{h+='Te faltan <b style="display:inline">~'+Math.round(f)+" g</b>. Súmalos a la comida o la cena con:<ul><li>Pechuga o pavo cocinado: +"+Math.round(f*3.2)+" g (≈ "+Math.round(f*3.2*1.25)+"–"+Math.round(f*3.2*1.4)+" g crudo)</li><li>Claras: +"+Math.round(f*9.5)+" g</li></ul>"}
+h+='<div class="s">Este desayuno llevaba ~'+c+" g de hidratos; esto no los compensa.</div>";out.innerHTML=h}
+qs.forEach(function(q){q.oninput=comp});bk.onchange=comp;comp();
+if(/^#t[0-4]$/.test(location.hash))show(location.hash[2]);
 </script>
 </body>
 </html>
